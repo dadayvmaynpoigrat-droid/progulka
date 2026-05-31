@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пойдешь со мной гулять? 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e8,#ffeef8);
+overflow:hidden;
+padding:20px;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-120px);
+}
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+max-width:500px;
+width:100%;
+text-align:center;
+position:relative;
+z-index:5;
+}
+
+h1{
+color:#ff4f8b;
+margin-bottom:20px;
+}
+
+.buttons{
+position:relative;
+height:120px;
+}
+
+button{
+border:none;
+padding:14px 25px;
+border-radius:20px;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{
+background:#ff6fa4;
+color:white;
+}
+
+#yesBtn:hover{
+transform:scale(1.05);
+}
+
+#noBtn{
+position:absolute;
+left:60%;
+top:0;
+background:#ddd;
+}
+
+.form{
+display:none;
+text-align:left;
+margin-top:20px;
+}
+
+.form h2{
+text-align:center;
+color:#ff4f8b;
+margin-bottom:15px;
+}
+
+label{
+display:block;
+margin-top:12px;
+font-weight:600;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #ccc;
+margin-top:5px;
+}
+
+.submitBtn{
+width:100%;
+margin-top:20px;
+background:#ff6fa4;
+color:white;
+font-weight:bold;
+}
+
+.musicBtn{
+background:#ffb3d1;
+margin-bottom:15px;
+}
+
+.success{
+display:none;
+text-align:center;
+}
+
+.success h1{
+font-size:32px;
+}
+
+@media(max-width:600px){
+.card{
+padding:20px;
+}
+button{
+font-size:16px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<div id="startScreen">
+
+<button class="musicBtn"
+onclick="window.open('PASTE_YOUTUBE_LINK_HERE','_blank')">
+🎵 Включить нашу песню
+</button>
+
+<h1>Пойдешь со мной гулять? 🥺💕</h1>
+
+<div class="buttons">
+<button id="yesBtn">Да 💖</button>
+<button id="noBtn">Нет 😢</button>
+</div>
+
+</div>
+
+<form
+id="walkForm"
+class="form"
+action="https://docs.google.com/forms/d/e/1FAIpQLSf59OdVd9XKB1Y6nKqkD-NM8WAEUTnZuJGigTJpSwAnPrgAGg/formResponse"
+method="POST"
+target="hidden_iframe">
+
+<h2>Немного о тебе 🌸</h2>
+
+<label>Любимое место для прогулки?</label>
+<input
+required
+name="entry.848767677">
+
+<label>Любимый напиток?</label>
+<input
+required
+name="entry.479287068">
+
+<label>Любимый цвет?</label>
+<input
+required
+name="entry.899240576">
+
+<label>Что любишь делать во время прогулок?</label>
+<input
+required
+name="entry.1127451276">
+
+<label>Дата прогулки</label>
+<input type="date" id="dateInput" required>
+
+<label>Время прогулки</label>
+<input type="time" id="timeInput" required>
+
+<input type="hidden" name="entry.274912471_day" id="day">
+<input type="hidden" name="entry.274912471_month" id="month">
+<input type="hidden" name="entry.274912471_year" id="year">
+
+<input type="hidden" name="entry.2069131666_hour" id="hour">
+<input type="hidden" name="entry.2069131666_minute" id="minute">
+
+<button class="submitBtn" type="submit">
+Подтвердить прогулку 💕
+</button>
+
+</form>
+
+<div class="success" id="success">
+
+<h1>🎉 Ура! 🎉</h1>
+
+<h2>Теперь у нас свидание ❤️</h2>
+
+<p style="margin-top:15px;">
+Жду нашей прогулки 🥰
+</p>
+
+</div>
+
+<iframe
+name="hidden_iframe"
+style="display:none;">
+</iframe>
+
+</div>
+
+<script>
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const form=document.getElementById("walkForm");
+const start=document.getElementById("startScreen");
+const success=document.getElementById("success");
+
+yesBtn.onclick=()=>{
+start.style.display="none";
+form.style.display="block";
+};
+
+function moveButton(){
+
+const maxX=220;
+const maxY=90;
+
+const x=Math.random()*maxX;
+const y=Math.random()*maxY;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseenter",moveButton);
+noBtn.addEventListener("touchstart",function(e){
+e.preventDefault();
+moveButton();
+});
+
+form.addEventListener("submit",function(){
+
+const date=document.getElementById("dateInput").value;
+const time=document.getElementById("timeInput").value;
+
+const d=new Date(date);
+
+document.getElementById("day").value=d.getDate();
+document.getElementById("month").value=d.getMonth()+1;
+document.getElementById("year").value=d.getFullYear();
+
+document.getElementById("hour").value=time.split(":")[0];
+document.getElementById("minute").value=time.split(":")[1];
+
+setTimeout(()=>{
+form.style.display="none";
+success.style.display="block";
+confetti();
+},1000);
+});
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+heart.style.animationDuration=(5+Math.random()*8)+"s";
+
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},12000);
+}
+
+setInterval(createHeart,400);
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+const el=document.createElement("div");
+
+el.innerHTML=["💖","💕","💗","❤️"][Math.floor(Math.random()*4)];
+
+el.style.position="fixed";
+el.style.left=Math.random()*100+"vw";
+el.style.top="-50px";
+el.style.fontSize="30px";
+el.style.zIndex="9999";
+el.style.transition="4s linear";
+
+document.body.appendChild(el);
+
+setTimeout(()=>{
+el.style.top="110vh";
+},50);
+
+setTimeout(()=>{
+el.remove();
+},4500);
+}
+}
+</script>
+
+</body>
+</html>
